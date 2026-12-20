@@ -1,18 +1,25 @@
 {
-  "name": "ريان برو — Rayan Pro ERP",
+  "name": "ريان برو - Rayan Pro ERP",
   "short_name": "ريان برو",
-  "description": "نظام محاسبي ومخزني متكامل يعمل 100% بدون إنترنت",
-  "lang": "ar",
-  "dir": "rtl",
-  "start_url": "./index.html",
+  "description": "نظام محاسبة ومخازن وإدارة ورديات وعملاء وموردين PWA متكامل",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#F4F6F9",
-  "theme_color": "#0D253F",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#b91c1c",
+  "theme_color": "#b91c1c",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
