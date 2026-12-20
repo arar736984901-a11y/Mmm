@@ -1,61 +1,214 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>ريان برو — Rayan Pro ERP</title>
-<meta name="theme-color" content="#0D253F">
-<link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--pri:#0D253F;--bg:#F4F6F9;--sales:#10B981;--recp:#0284C7;--pay:#E11D48;--pur:#F59E0B;--jr:#6366F1;--wh:#475569;--card:#fff;--txt:#1e293b}
-*{box-sizing:border-box;margin:0;padding:0;font-family:Cairo,'Segoe UI',Tahoma,sans-serif}
-body{background:var(--bg);color:var(--txt);padding-bottom:80px}
-header{background:var(--pri);color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:9}
-header h1{font-size:18px}header .co{font-size:12px;opacity:.8}
-nav{position:fixed;bottom:0;width:100%;background:#fff;display:flex;box-shadow:0 -2px 8px rgba(0,0,0,.08);z-index:9}
-nav button{flex:1;border:0;background:none;padding:8px 1px;font-size:10px;color:#64748b;cursor:pointer}
-nav button .ic{display:block;font-size:19px}
-nav button.on{color:var(--pri);font-weight:700}
-main{padding:14px;max-width:860px;margin:auto}
-.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
-.tile{border-radius:14px;padding:16px;color:#fff;cursor:pointer;font-weight:700;font-size:15px}
-.tile .ic{font-size:26px;display:block;margin-bottom:6px}
-.card{background:var(--card);border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(13,37,63,.06)}
-.card h3{color:var(--pri);margin-bottom:10px;font-size:16px}
-label{display:block;font-size:13px;color:#475569;margin:8px 0 3px}
-input,select,textarea{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:14px;background:#fff}
-.btn{border:0;border-radius:8px;padding:10px 16px;color:#fff;font-weight:700;cursor:pointer;font-size:14px;margin-top:10px;width:100%}
-.btn.sm{width:auto;padding:6px 12px;font-size:12px;margin:0}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:7px;border-bottom:1px solid #e2e8f0;text-align:right}
-th{background:#f1f5f9;color:var(--pri)}
-.num{font-weight:700;white-space:nowrap}
-.pos{color:var(--sales)}.neg{color:var(--pay)}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.chip{display:inline-block;padding:2px 10px;border-radius:99px;font-size:11px;color:#fff}
-.warn{background:#fef2f2;color:var(--pay);padding:8px;border-radius:8px;font-size:13px;margin-top:8px}
-.ok{background:#ecfdf5;color:#047857;padding:8px;border-radius:8px;font-size:13px;margin-top:8px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-bottom:12px}
-.kpi{background:#fff;border-radius:12px;padding:12px;box-shadow:0 1px 4px rgba(13,37,63,.06);border-top:3px solid var(--pri)}
-.kpi .v{font-size:17px;font-weight:700;color:var(--pri)}.kpi .l{font-size:12px;color:#64748b}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>ريان برو - Rayan Pro ERP</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#b91c1c" />
+  <style>
+    :root { --brand: #b91c1c; --bg: #f3f4f6; --card: #fff; --text: #111827; --muted: #6b7280; --border: #e5e7eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--text); padding-bottom: calc(134px + env(safe-area-inset-bottom)); }
+    .topbar { background: var(--brand); color: #fff; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 40; }
+    .topbar .left { display: flex; align-items: center; gap: 10px; }
+    .icon-btn { background: rgba(255,255,255,.18); color: #fff; border: none; border-radius: 8px; padding: 7px 11px; font-size: 16px; cursor: pointer; }
+    .wrap { max-width: 1020px; margin: 12px auto; padding: 0 12px; }
+    .view { display: none; }
+    .view.active { display: block; }
+    .grid4 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; margin-bottom: 10px; }
+    .tiles { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }
+    .tile { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px 8px; font-weight: 700; font-size: 13px; cursor: pointer; color: var(--text); }
+    .tile b { display: block; color: var(--brand); font-size: 18px; margin-bottom: 4px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+    .kpi-lbl { font-size: 12px; color: var(--muted); }
+    .kpi-val { font-size: 19px; font-weight: 800; margin-top: 4px; }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    input, select, button { font: inherit; border-radius: 9px; border: 1px solid var(--border); padding: 9px 11px; }
+    input, select { flex: 1 1 145px; background: #fff; }
+    button.primary { background: var(--brand); color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    button.ok { background: #15803d; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    button.danger, .btn-sm.danger { background: #dc2626; color: #fff; border: none; cursor: pointer; }
+    .btn-sm { padding: 5px 9px; font-size: 12px; border-radius: 7px; }
+    .btn-sm.ok { background: #15803d; color: #fff; border: none; cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 7px 5px; text-align: right; }
+    .muted { color: var(--muted); font-size: 12px; }
+    .chk { display: flex; align-items: center; gap: 6px; font-size: 13px; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: calc(58px + env(safe-area-inset-bottom)); background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr); z-index: 60; box-shadow: 0 -4px 16px rgba(0,0,0,.09); }
+    .bottom-nav button { border: none; border-radius: 0; background: transparent; color: var(--muted); padding: 8px 4px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .bottom-nav button.active { color: var(--brand); background: #fef2f2; }
+    .backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; z-index: 70; }
+    .backdrop.show { display: block; }
+    .drawer { position: fixed; top: 0; right: -310px; width: 300px; max-width: 85vw; height: 100%; background: #fff; z-index: 80; overflow-y: auto; padding: 14px; transition: right .2s; }
+    .drawer.open { right: 0; }
+    .drawer h4 { margin: 14px 0 6px; color: var(--brand); font-size: 13px; border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    .drawer button { display: block; width: 100%; text-align: right; background: #f9fafb; border: 1px solid var(--border); margin-bottom: 6px; cursor: pointer; font-size: 13px; }
+    .auth-gate { position: fixed; inset: 0; background: #f3f4f6; z-index: 100; display: flex; align-items: center; justify-content: center; padding: 16px; }
+    .auth-card { width: 100%; max-width: 400px; background: #fff; border-radius: 16px; padding: 22px; border: 1px solid var(--border); }
+    .toast { position: fixed; top: 64px; left: 50%; transform: translateX(-50%); background: #111827; color: #fff; padding: 9px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transition: opacity .2s; z-index: 120; pointer-events: none; }
+    .toast.show { opacity: 1; }
+    .toast.ok { background: #15803d; }
+    .toast.err { background: #dc2626; }
+    @media print { .topbar, .bottom-nav, .drawer, .backdrop, .toast { display: none !important; } }
+  </style>
 </head>
 <body>
-<header>
- <div><h1>📦 ريان برو <span style="font-size:11px;opacity:.7">Rayan Pro ERP</span></h1><div class="co" id="coName"></div></div>
- <div id="onlineDot" style="font-size:11px">● بدون إنترنت</div>
-</header>
-<main id="screen"></main>
-<nav id="nav"></nav>
-<script src="js/db.js"></script>
-<script src="js/core.js"></script>
-<script src="js/ui.js"></script>
-<script>
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
-function dot(){document.getElementById('onlineDot').textContent=navigator.onLine?'● متصل':'● بدون إنترنت (يعمل كاملاً)';}
-window.addEventListener('online',dot);window.addEventListener('offline',dot);dot();
-</script>
+  <div id="authGate" class="auth-gate">
+    <div class="auth-card">
+      <h2 style="margin:0 0 6px;color:var(--brand);text-align:center;">ريان برو ERP</h2>
+      <p class="muted" style="text-align:center;margin:0 0 16px;">تسجيل الدخول أو استرجاع نسخة محلية</p>
+      <label class="kpi-lbl">اسم المستخدم</label>
+      <input id="loginUser" style="width:100%;margin-bottom:10px;" />
+      <label class="kpi-lbl">كلمة المرور (اختياري)</label>
+      <input id="loginPass" type="password" placeholder="••••" style="width:100%;margin-bottom:12px;" />
+      <button class="primary" id="btnLogin" style="width:100%;margin-bottom:10px;">دخول</button>
+      <div class="row">
+        <label class="icon-btn" style="flex:1;text-align:center;background:#e5e7eb;color:#111;cursor:pointer;font-size:13px;">
+          استرجاع من ملف محلي
+          <input type="file" id="loginImportFile" accept=".json,.db" hidden />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="left">
+      <button class="icon-btn" id="btnDrawerOpen">☰</button>
+      <div>
+        <div style="font-weight:800;font-size:16px;" id="hdrCompany">مؤسسة ريان</div>
+        <div style="font-size:11px;opacity:.9;">ريان برو • PWA</div>
+      </div>
+    </div>
+    <div class="left">
+      <button class="icon-btn" id="btnPrint" style="font-size:12px;">طباعة</button>
+      <span id="hdrCurrency" style="background:rgba(0,0,0,.22);padding:5px 9px;border-radius:8px;font-size:12px;">ريال</span>
+    </div>
+  </header>
+
+  <div id="toast" class="toast"></div>
+  <div id="drawerBackdrop" class="backdrop"></div>
+  <aside id="sideDrawer" class="drawer">
+    <div style="font-weight:800;font-size:16px;color:var(--brand);">القائمة الشاملة</div>
+    <h4>العمليات والمخزون</h4>
+    <button data-tab="invoices">فواتير مبيعات / مشتريات / مردودات</button>
+    <button data-tab="vouchers">سندات قبض / صرف + قيود يومية</button>
+    <button data-tab="items">تعريف الأصناف والمخازن</button>
+    <button data-tab="shifts">الصندوق (الورديات) والتحويلات</button>
+    <h4>المحاسبة والشركاء</h4>
+    <button data-tab="partners">العملاء والموردون</button>
+    <button data-tab="accounts">دليل الحسابات وحساب نقدي جديد</button>
+    <button data-tab="employees">الرواتب والموظفون</button>
+    <h4>التقارير والنسخ الاحتياطي</h4>
+    <button data-tab="reports">التقارير والقوائم المالية</button>
+    <button data-tab="settings">الإعدادات والنسخ الاحتياطي والتدقيق</button>
+  </aside>
+
+  <main class="wrap">
+    <section class="view active" data-view="home">
+      <div class="grid4">
+        <div class="card"><div class="kpi-lbl">عدد القيود المرحلة</div><div class="kpi-val" id="kpiEntries">0</div></div>
+        <div class="card"><div class="kpi-lbl">صافي الربح</div><div class="kpi-val" id="kpiProfit">0.00</div></div>
+        <div class="card"><div class="kpi-lbl">عدد الأصناف</div><div class="kpi-val" id="kpiItems">0</div></div>
+        <div class="card"><div class="kpi-lbl">قيمة المخزون</div><div class="kpi-val" id="kpiStock">0.00</div></div>
+      </div>
+      <div class="card"><div class="kpi-lbl">إجمالي الصناديق والبنوك</div><div class="kpi-val" id="kpiCash">0.00</div></div>
+      <div class="tiles">
+        <button class="tile" data-tab="partners"><b>👥</b>العملاء</button>
+        <button class="tile" data-tab="invoices"><b>🧾</b>المبيعات</button>
+        <button class="tile" data-tab="vouchers"><b>💵</b>سند قبض</button>
+        <button class="tile" data-tab="invoices"><b>🛒</b>الشراء</button>
+        <button class="tile" data-tab="items"><b>📦</b>الأصناف</button>
+        <button class="tile" data-tab="shifts"><b>🏦</b>الوردية</button>
+        <button class="tile" data-tab="partners"><b>🚚</b>الموردون</button>
+        <button class="tile" data-tab="vouchers"><b>💸</b>سند صرف</button>
+        <button class="tile" data-tab="accounts"><b>🌳</b>دليل الحسابات</button>
+      </div>
+    </section>
+
+    <section class="view" data-view="invoices">
+      <div class="card">
+        <h3>فاتورة جديدة (معلقة: <span id="heldCountBadge">0</span>)</h3>
+        <div class="row">
+          <select id="invType"><option value="sale">فاتورة مبيعات</option><option value="purchase">فاتورة مشتريات</option><option value="return_sale">مردود مبيعات</option><option value="return_buy">مردود مشتريات</option></select>
+          <input id="invParty" placeholder="اسم العميل / المورد" />
+          <input id="invItem" placeholder="اسم الصنف" />
+          <select id="invWarehouse"></select>
+          <input id="invQty" type="number" step="1" placeholder="الكمية" />
+          <input id="invPrice" type="number" step="0.01" placeholder="السعر" />
+          <input id="invDiscount" type="number" step="0.01" placeholder="خصم" />
+          <select id="invPayAcc"></select>
+          <input id="invNotes" placeholder="ملاحظات" />
+          <label class="chk"><input type="checkbox" id="invHold" /> تعليق الفاتورة</label>
+          <button class="primary" id="btnSaveInvoice">حفظ / ترحيل</button>
+        </div>
+      </div>
+      <div class="card"><h3>الفواتير المعلقة</h3><table><thead><tr><th>الرقم</th><th>الطرف</th><th>الإجمالي</th><th>إجراء</th></tr></thead><tbody id="heldBody"></tbody></table></div>
+      <div class="card"><h3>سجل الفواتير</h3><table><thead><tr><th>الرقم</th><th>النوع</th><th>الطرف</th><th>الصنف</th><th>الإجمالي</th></tr></thead><tbody id="invoicesBody"></tbody></table></div>
+    </section>
+
+    <section class="view" data-view="vouchers">
+      <div class="card"><h3>سند قبض / صرف</h3><div class="row"><select id="vchType"><option value="receipt">سند قبض</option><option value="payment">سند صرف</option></select><select id="vchAcc"></select><select id="vchOffset"></select><input id="vchAmount" type="number" step="0.01" placeholder="المبلغ" /><input id="vchNote" placeholder="البيان" /><button class="primary" id="btnSaveVoucher">ترحيل السند</button></div></div>
+      <div class="card"><h3>قيد يومي / متعدد</h3><div class="row"><select id="jeFrom"></select><select id="jeTo"></select><input id="jeAmount" type="number" step="0.01" placeholder="المبلغ" /><input id="jeNote" placeholder="البيان" /><button class="ok" id="btnPostJE">ترحيل القيد</button></div></div>
+      <div class="card"><h3>دفتر القيود</h3><table><thead><tr><th>الرقم</th><th>التاريخ</th><th>من</th><th>إلى</th><th>المبلغ</th><th>البيان</th></tr></thead><tbody id="entriesBody"></tbody></table></div>
+    </section>
+
+    <section class="view" data-view="accounts">
+      <div class="card"><h3>حساب جديد / حساب نقدي</h3><div class="row"><input id="accCode" placeholder="الكود (مثال: 11-1)" /><input id="accName" placeholder="اسم الحساب" /><select id="accType"><option value="صندوق">صندوق</option><option value="بنك">بنك</option><option value="أصول">أصول</option><option value="خصوم">خصوم</option><option value="إيرادات">إيرادات</option><option value="مصروفات">مصروفات</option></select><select id="accParent"></select><input id="accBalance" type="number" step="0.01" placeholder="رصيد افتتاحي" /><label class="chk"><input type="checkbox" id="accPostable" checked /> قابل للترحيل</label><button class="primary" id="btnAddAccount">إضافة الحساب</button></div></div>
+      <div class="card"><h3>الدليل المحاسبي الشجري</h3><input id="accSearch" placeholder="بحث بالكود أو الاسم..." style="width:100%;margin-bottom:8px;" /><table><thead><tr><th>الكود</th><th>الحساب</th><th>النوع</th><th>الرصيد</th><th>إجراء</th></tr></thead><tbody id="accountsBody"></tbody></table></div>
+    </section>
+
+    <section class="view" data-view="partners">
+      <div class="card"><h3>إضافة عميل / مورد</h3><div class="row"><select id="prtKind"><option value="customer">عميل</option><option value="supplier">مورد</option></select><input id="prtName" placeholder="الاسم" /><input id="prtPhone" placeholder="رقم الهاتف" /><input id="prtPhone2" placeholder="هاتف ثانٍ" /><input id="prtAddr" placeholder="العنوان" /><input id="prtBal" type="number" step="0.01" placeholder="رصيد افتتاحي" /><select id="prtSide"><option value="عليه">عليه</option><option value="له">له</option></select><input id="prtLimit" type="number" step="0.01" placeholder="الحد الائتماني" /><input id="prtNotes" placeholder="ملاحظات" /><button class="primary" id="btnAddPartner">إضافة</button><button class="ok" id="btnExportCSV">تصدير CSV/Excel</button></div></div>
+      <div class="card"><h3>قائمة العملاء والموردين</h3><table><thead><tr><th>الكود</th><th>النوع</th><th>الاسم</th><th>الهاتف</th><th>الرصيد</th></tr></thead><tbody id="partnersBody"></tbody></table></div>
+    </section>
+
+    <section class="view" data-view="items">
+      <div class="card"><h3>تعريف صنف</h3><div class="row"><input id="itemSku" placeholder="الباركود / SKU" /><input id="itemName" placeholder="اسم الصنف" /><select id="itemCategory"></select><select id="itemUnit"></select><select id="itemWarehouse"></select><input id="itemQty" type="number" step="1" placeholder="الكمية" /><input id="itemCost" type="number" step="0.01" placeholder="التكلفة" /><input id="itemPrice" type="number" step="0.01" placeholder="سعر البيع" /><button class="primary" id="btnAddItem">حفظ الصنف</button></div></div>
+      <div class="card"><h3>الأصناف والمخازن</h3><table><thead><tr><th>SKU</th><th>الصنف</th><th>المخزن</th><th>الكمية</th><th>التكلفة</th><th>البيع</th></tr></thead><tbody id="itemsBody"></tbody></table></div>
+    </section>
+
+    <section class="view" data-view="shifts">
+      <div class="card"><h3>الصندوق والورديات</h3><p id="openShiftInfo" class="muted"></p><div class="row"><input id="shiftCloseBal" type="number" step="0.01" placeholder="رصيد الإغلاق الفعلي" /><button class="danger" id="btnCloseShift">إغلاق الوردية الحالية</button></div></div>
+      <div class="card"><h3>تحويل بين الصناديق / البنوك</h3><div class="row"><select id="trfFrom"></select><select id="trfTo"></select><input id="trfAmount" type="number" step="0.01" placeholder="المبلغ" /><input id="trfNote" placeholder="ملاحظة" /><button class="ok" id="btnTransfer">تحويل</button></div></div>
+      <div class="card"><h3>سجل الورديات</h3><table><thead><tr><th>الرقم</th><th>الحالة</th><th>الكاشير</th><th>الافتتاحي</th><th>الإغلاق</th></tr></thead><tbody id="shiftsBody"></tbody></table></div>
+    </section>
+
+    <section class="view" data-view="employees">
+      <div class="card"><h3>إضافة موظف / راتب</h3><div class="row"><input id="empName" placeholder="اسم الموظف" /><input id="empRole" placeholder="الوظيفة" /><input id="empSalary" type="number" step="0.01" placeholder="الراتب" /><button class="primary" id="btnAddEmp">إضافة</button></div></div>
+      <div class="card"><h3>قائمة الموظفين</h3><table><thead><tr><th>الاسم</th><th>الوظيفة</th><th>الراتب</th></tr></thead><tbody id="employeesBody"></tbody></table></div>
+    </section>
+
+    <section class="view" data-view="reports">
+      <div class="grid4">
+        <div class="card"><div class="kpi-lbl">إجمالي المبيعات</div><div class="kpi-val" id="repSales">0.00</div></div>
+        <div class="card"><div class="kpi-lbl">إجمالي المشتريات</div><div class="kpi-val" id="repPurchases">0.00</div></div>
+        <div class="card"><div class="kpi-lbl">المصروفات</div><div class="kpi-val" id="repExpenses">0.00</div></div>
+        <div class="card"><div class="kpi-lbl">صافي الربح</div><div class="kpi-val" id="repProfit">0.00</div></div>
+      </div>
+      <div class="grid4">
+        <div class="card"><div class="kpi-lbl">إجمالي الأصول</div><div class="kpi-val" id="repAssets">0.00</div></div>
+        <div class="card"><div class="kpi-lbl">الخصوم وحقوق الملكية</div><div class="kpi-val" id="repLiab">0.00</div></div>
+      </div>
+    </section>
+
+    <section class="view" data-view="settings">
+      <div class="card"><h3>بيانات المؤسسة والتهيئة</h3><div class="row"><input id="setCompany" placeholder="اسم المؤسسة" /><input id="setUser" placeholder="المستخدم" /><input id="setCurrency" placeholder="العملة" /><input id="setTax" type="number" step="0.1" placeholder="الضريبة %" /><input id="setColor" type="color" /><button class="primary" id="btnSaveSettings">حفظ الإعدادات</button></div></div>
+      <div class="card"><h3>النسخ الاحتياطي والاسترجاع</h3><div class="row"><button class="ok" id="btnExportJSON">تصدير JSON</button><button class="primary" id="btnExportDB">تصدير ملف .db</button><input type="file" id="importFile" accept=".json,.db" /></div></div>
+      <div class="card"><h3>سجل التدقيق (audit_logs)</h3><table><thead><tr><th>الوقت</th><th>المستخدم</th><th>الإجراء</th><th>التفاصيل</th></tr></thead><tbody id="auditBody"></tbody></table></div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="active" data-tab="home">الرئيسية</button>
+    <button data-tab="invoices">الفواتير</button>
+    <button data-tab="vouchers">السندات</button>
+    <button data-tab="accounts">الحسابات</button>
+    <button data-tab="settings">المزيد</button>
+  </nav>
+
+  <script src="./db.js"></script>
+  <script src="./core.js"></script>
+  <script src="./ui.js"></script>
 </body>
 </html>
